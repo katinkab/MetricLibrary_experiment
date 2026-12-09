@@ -15,7 +15,7 @@ experiments/ptbxl             # experiment pipeline
   model.py                    # ResNet1D model based on benchmark from (Strodthoff et al., 2021)
   run_ptbxl_real_metriclib.py # Run full pipeline
   training.py                 # training step for model training
-ptbxl_data                    # PTB-XL data set 500Hz signal (Wagner et al., 2022, PhysioNet)
+ptbxl_data                    # PTB-XL data set 500Hz signal (Wagner et al., 2022, PhysioNet, https://physionet.org/content/ptb-xl/1.0.3/)
   records500                  # signals
   ptbxl_database.csv          # metadata
   ecp_statements.csv          # labels
@@ -28,6 +28,10 @@ pyproject.toml                # dependencies
 
 ## Quick start
 
-To run a degradation experiment:
+Download the PTB-XL data set (500Hz records), the labels and metadata into the folder 'ptbxl_data' from PhysioNet (https://physionet.org/content/ptb-xl/1.0.3/).
 
+Run the full pipeline of the degradation experiment for target class balance:
+```
+python experiments/ptbxl/run_ptbxl_real_metriclib.py --data-dir ptbxl_data --degradation target_class_balance
+```
 
