@@ -1,6 +1,7 @@
 # Using the Metric Library to evaluate data quality - Case study: PTB-XL
 
 This experiment shows how the Metric Library can be used in practice to evaluate the data quality of a medical data set. 
+
 Here, we employ the PTB-XL data set (Wagner et al., 2022, PhysioNet).
 The quality of a training set is degraded stepwise based on a specific target (target class balance, label noise, muscle artifacts), the data quality is evaluated for each step based on the Metric Library and the model performance is tracked for each step to show downstream impact. 
 
