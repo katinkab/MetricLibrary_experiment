@@ -1,0 +1,32 @@
+# Using the Metric Library to evaluate data quality - Case study: PTB-XL
+
+This experiment shows how the Metric Library can be used in practice to evaluate the data quality of a medical data set. 
+Here, we employ the PTB-XL data set (Wagner et al., 2022, PhysioNet).
+The quality of a training set is degraded stepwise based on a specific target (target class balance, label noise, muscle artifacts), the data quality is evaluated for each step based on the Metric Library and the model performance is tracked for each step to show downstream impact. 
+
+## Project structure
+
+```
+experiments/ptbxl             # experiment pipeline
+  data_loader.py              # loads PTB-XL data set 
+  degradations.py             # degradation types: target class balance, label noise, muscle artifact
+  metriclib_wiring.py         # Wiring of MetricLib (Seyferth et al., 2025) and costum metrics based on Metric Library 
+  model.py                    # ResNet1D model based on benchmark from (Strodthoff et al., 2021)
+  run_ptbxl_real_metriclib.py # Run full pipeline
+  training.py                 # training step for model training
+ptbxl_data                    # PTB-XL data set 500Hz signal (Wagner et al., 2022, PhysioNet)
+  records500                  # signals
+  ptbxl_database.csv          # metadata
+  ecp_statements.csv          # labels
+results/paperresults/ptbxl    # results for the experiments (json files and plots)
+  class_balance               # results for class balance
+  label_noise                 # results for label noise
+  muscle_artifact             # results for muscle artifact
+pyproject.toml                # dependencies
+```
+
+## Quick start
+
+To run a degradation experiment:
+
+
