@@ -1,3 +1,5 @@
+Supporting code for the paper: "Towards use-case-driven data quality assessment in medical AI: a metric library, metric cards and a practical metric selection workflow".
+
 # Using the Metric Library to evaluate data quality - Case study: PTB-XL
 
 This experiment shows how the Metric Library can be used in practice to evaluate the data quality of a medical data set. 
@@ -23,6 +25,7 @@ results/paperresults/ptbxl    # results for the experiments (json files and plot
   class_balance               # results for class balance
   label_noise                 # results for label noise
   muscle_artifact             # results for muscle artifact
+MetricLibrary_Figure2.ipynb   # code to generate figure 2 of the related paper
 pyproject.toml                # dependencies
 ```
 
