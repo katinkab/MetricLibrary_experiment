@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent / "src"))
 
 from data_loader import DIAGNOSTIC_SUPERCLASSES, SEX_CODES, fixed_size_split, load_ptbxl  
 from degradations import (  
-    DEGRADATIONS, DEPLETED_DEVICES, PAIRED_WITH_CLEAN_REFERENCE, TARGET_METRICS, USES_RESERVE,
+    DEGRADATIONS, PAIRED_WITH_CLEAN_REFERENCE, TARGET_METRICS, USES_RESERVE,
 )
 from metriclib_wiring import score_ptbxl_split  
 from training import train_and_eval  
@@ -89,10 +89,6 @@ def plot_results(results: list[dict], out_dir: Path) -> None:
                         textcoords="offset points", ha="center", fontsize=8, color="tab:blue")
     ax2 = ax.twinx()
     handles.append(ax2.errorbar(thetas, auc_vals, yerr=auc_err, marker="s", capsize=3, color="tab:orange", label="Test macro AUC"))
-    if degradation in PLOT_AUC_BY_SEX and "test_auc_by_sex" in results[0]:
-        for sex, style in (("male", "--"), ("female", ":")):
-            handles += ax2.plot(thetas, [r["test_auc_by_sex"][sex] for r in results], marker="s", linestyle=style,
-                                color="tab:orange", alpha=0.7, label=f"Test macro AUC - {sex} test records")
     ax2.set_ylabel("Test macro AUC (clean test set)", color="tab:orange")
     ax2.tick_params(axis="y", labelcolor="tab:orange")
     # legend below the axes so it never covers a curve
@@ -162,11 +158,7 @@ def plot_results(results: list[dict], out_dir: Path) -> None:
 
     plot_isolation_heatmap(all_rows, out_dir / "isolation_heatmap.png", target_metric=target_metric,
                            performance_label="Test macro AUC",
-                           auc_by_sex=degradation in PLOT_AUC_BY_SEX,
-                           auc_by_device=degradation in PLOT_AUC_BY_DEVICE,
-                           title=f"PTB-XL ({degradation}): isolation check & macro AUC" + (
-                               f"\ndevices removed from train: {', '.join(DEPLETED_DEVICES)}"
-                               if degradation in PLOT_AUC_BY_DEVICE else ""))
+                           title=f"PTB-XL ({degradation}): isolation check & macro AUC" )
 
 
 def main():
@@ -183,7 +175,7 @@ def main():
                         help="Fixed number of train records, the same clean subset for every seed and theta "
                              "(0 = all train-fold records, leaving no reserve)")
     parser.add_argument("--subset-seed", type=int, default=0, help="Seed for drawing the fixed --train-size subset")
-    parser.add_argument("--degradation", type=str, choices=list(DEGRADATIONS.keys()), default="metadata_completeness")
+    parser.add_argument("--degradation", type=str, choices=list(DEGRADATIONS.keys()), default="target_class_balance")
     parser.add_argument("--out-dir", type=str, default=None,
                         help=f"Default: {RESULTS_ROOT}/<degradation>")
     parser.add_argument("--skip-metrics", action="store_true", help="Skip MetricLib scoring - training/convergence diagnostics only")
@@ -216,12 +208,7 @@ def main():
     test_sex = test_split.full_metadata["sex"].to_numpy(dtype=float)
     sex_subgroups = {name: test_sex == code for name, code in SEX_CODES.items()}
     print("Test records by sex: " + ", ".join(f"{k}={int(m.sum())}" for k, m in sex_subgroups.items()))
-    test_device = test_split.full_metadata["device"]
     device_subgroups = {}
-    for name, n in test_device.value_counts().items():
-        if n >= MIN_TEST_RECORDS_PER_DEVICE:
-            device_subgroups[f"{' '.join(name.split())} (n={n})"] = (test_device == name).to_numpy()
-    print("Test devices scored separately: " + ", ".join(device_subgroups))
 
     degrade_fn = DEGRADATIONS[args.degradation]
     target_metric = TARGET_METRICS[args.degradation]
