@@ -16,7 +16,7 @@ dependencies = [
     "matplotlib>=3.8",
     "seaborn>=0.13",
     "wfdb>=4.0",
-    "metriclib @ git+https://github.com/PTBresearch/MetricLib.git",
+    # install MetricLib from https://github.com/PTBresearch/MetricLib.git
 ]
 
 [tool.setuptools.packages.find]

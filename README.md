@@ -13,11 +13,11 @@ The quality of a training set is degraded stepwise based on a specific target (t
 experiments/ptbxl             # experiment pipeline
   data_loader.py              # loads PTB-XL data set 
   degradations.py             # degradation types: target class balance, label noise, muscle artifact
-  metriclib_wiring.py         # Wiring of MetricLib (Seyferth et al., 2025, https://github.com/PTBresearch/MetricLib) and costom metrics based on Metric Library 
+  metriclib_wiring.py         # Wiring of MetricLib (Seyferth et al., 2025, https://github.com/PTBresearch/MetricLib) and custom metrics based on Metric Library 
   model.py                    # ResNet1D model based on benchmark from (Strodthoff et al., 2021, https://github.com/helme/ecg_ptbxl_benchmarking)
   run_ptbxl_real_metriclib.py # Run full pipeline
   training.py                 # training step for model training
-ptbxl_data                    # PTB-XL data set 500Hz signal (Wagner et al., 2022, PhysioNet, https://physionet.org/content/ptb-xl/1.0.3/)
+ptbxl_data                    # PTB-XL data set 500Hz signal (not included, download from Wagner et al., 2022, PhysioNet, https://physionet.org/content/ptb-xl/1.0.3/)
   records500                  # signals
   ptbxl_database.csv          # metadata
   scp_statements.csv          # labels
@@ -38,6 +38,11 @@ pyproject.toml                # dependencies
 ## Quick start
 
 Download the PTB-XL data set (500Hz records), the labels and metadata into the folder 'ptbxl_data' from PhysioNet (https://physionet.org/content/ptb-xl/1.0.3/).
+
+Install:
+```
+pip install -e .
+```
 
 Run the full pipeline of the degradation experiment (degradation options: target_class_balance, muscle_artifact,label_noise_symmetric):
 ```
