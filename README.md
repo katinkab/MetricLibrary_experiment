@@ -13,19 +13,25 @@ The quality of a training set is degraded stepwise based on a specific target (t
 experiments/ptbxl             # experiment pipeline
   data_loader.py              # loads PTB-XL data set 
   degradations.py             # degradation types: target class balance, label noise, muscle artifact
-  metriclib_wiring.py         # Wiring of MetricLib (Seyferth et al., 2025, https://github.com/PTBresearch/MetricLib) and costum metrics based on Metric Library 
+  metriclib_wiring.py         # Wiring of MetricLib (Seyferth et al., 2025, https://github.com/PTBresearch/MetricLib) and costom metrics based on Metric Library 
   model.py                    # ResNet1D model based on benchmark from (Strodthoff et al., 2021, https://github.com/helme/ecg_ptbxl_benchmarking)
   run_ptbxl_real_metriclib.py # Run full pipeline
   training.py                 # training step for model training
 ptbxl_data                    # PTB-XL data set 500Hz signal (Wagner et al., 2022, PhysioNet, https://physionet.org/content/ptb-xl/1.0.3/)
   records500                  # signals
   ptbxl_database.csv          # metadata
-  ecp_statements.csv          # labels
+  scp_statements.csv          # labels
 results/paperresults/ptbxl    # results for the experiments (json files and plots)
   class_balance               # results for class balance
   label_noise                 # results for label noise
   muscle_artifact             # results for muscle artifact
-MetricLibrary_Figure2.ipynb   # code to generate figure 2 of the related paper
+src/dqdi/
+  dq
+    metriclib_adapter.py      # adapter to use metrics from MetricLib
+  plotting                    # plotting results
+    isolation_heatmap.py      # plotting of metric isolation and degradation heatmap
+    paper_heatmap.py          # plotting of heatmap for paper, employs isolation_heatmap.py
+MetricLibrary_Figure4.ipynb   # code to generate figure 4 of the related paper
 pyproject.toml                # dependencies
 ```
 
