@@ -39,6 +39,8 @@ pyproject.toml                # dependencies
 
 Download the PTB-XL data set (500Hz records), the labels and metadata into the folder 'ptbxl_data' from PhysioNet (https://physionet.org/content/ptb-xl/1.0.3/).
 
+Install MetricLib (Seyferth et al., 2025, https://github.com/PTBresearch/MetricLib).
+
 Install:
 ```
 pip install -e .
